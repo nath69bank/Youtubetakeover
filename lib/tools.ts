@@ -226,6 +226,41 @@ ${val(v, "script")}
 Cut 3 YouTube Shorts from it: A (the tip), B (the mistake), C (the result). For each give: a title, the section to cut (quote its first and last line), the hook (first line on screen + spoken), the full ~30-second Short script tightened for vertical video, the ending (loop or bridge to the full video), and burned-in caption notes.`,
   },
   {
+    id: "multiply",
+    group: "create",
+    name: "Content multiplier (1 video → a week)",
+    summary: "5 Shorts with layouts, a carousel, LinkedIn, FB group, GBP post, newsletter and blog outline from one video.",
+    fields: [
+      { name: "title", label: "Video title" },
+      {
+        name: "lane",
+        label: "Lane",
+        type: "select",
+        options: ["1 Ava AI receptionist", "2 Websites before/after", "3 Google Maps & local", "4 Would ChatGPT recommend you?", "5 Shopify", "6 AI for admin", "7 Behind the build", "8 Teardowns & tests", "9 Proof & stories"],
+      },
+      { name: "magnet", label: "Free next step to point to", placeholder: "e.g. Hear your own Ava · Website & Google Check · comment CHATGPT" },
+      { name: "link", label: "Video link", placeholder: "https://youtu.be/…" },
+      { name: "script", label: "Transcript or script", type: "textarea", rows: 12 },
+    ],
+    build: (v) => `Here's the transcript of my video "${val(v, "title")}" (content lane: ${val(v, "lane", "1 Ava AI receptionist")})${val(v, "link") ? `, ${val(v, "link")}` : ""}:
+
+${val(v, "script")}
+
+Every piece must point to one free next step: ${val(v, "magnet", "the free Website & Google Check")}. Use only facts, numbers and names that are in the transcript. Never invent results, prices or clients.
+
+Turn it into a week of content:
+1. FIVE Shorts (20–45 s each): Tip, Mistake, Result/Demo, Myth, Story. For each: the hook (on-screen text + spoken, first second), the full spoken script, the layout (face, screen, bubble or stack), which lines are ME (filmed for real), AI (my HeyGen twin) or SCREEN (Mac recording, saying what to show and which part of the screen to zoom into), the ending (loop or "full video linked"), and the comment keyword to say in the last 3 seconds.
+2. A plan.json for each Short, in a code block, for tools/vertical.py: {"title": "...", "handle": "wirral.ai", "captions": "auto", "segments": [{"layout": "...", "face": "me-1.mov", "screen": "screen-1.mov", "voice": "vo-1.mp3", "crop": "right"}]} with only the keys each segment needs.
+3. A 7-slide carousel (slide 1 hook, 2–6 one step each, 7 the free next step).
+4. A LinkedIn post (150–200 words, practical, a bit dry, ends with a question).
+5. A 3-sentence Facebook group post that helps without selling.
+6. A Google Business Profile post (under 300 characters).
+7. A 60-word newsletter snippet with the video link.
+8. A blog article outline (H1, 5–7 H2s, the search phrase it targets) that embeds the video.
+9. A YouTube community poll (question + 4 options).
+10. A suggested posting schedule for the 5 Shorts across Wednesday–Monday at 07:30, 12:00 or 19:00.`,
+  },
+  {
     id: "shot-list",
     group: "create",
     name: "Shot list: me, AI twin & screen",

@@ -20,6 +20,7 @@ export const PLAYBOOK: { section: string; docs: { path: string; title: string }[
       { path: "content/04-video-ideas.md", title: "4. 20 video ideas" },
       { path: "content/scripts/001-ai-for-small-business.md", title: "5. Script 001" },
       { path: "content/07-shorts-plan.md", title: "7. Shorts plan" },
+      { path: "content/12-show-and-multiply.md", title: "12. What we show & the content multiplier" },
     ],
   },
   {
