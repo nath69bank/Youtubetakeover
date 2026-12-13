@@ -68,6 +68,10 @@ Usage is pay-as-you-go; a full script is typically a few pence.
 
 ---
 
+## Vertical video tool (runs on your Mac)
+
+`tools/vertical.py` turns Mac screen recordings, your own camera clips and AI-twin clips into 1080×1920 videos for Shorts, Reels and TikTok. It does the layouts (face, screen, face bubble, stacked), titles and burned-in captions, and joins the clips together. It needs only Python 3 and ffmpeg (`brew install ffmpeg openai-whisper`). The workflow is in [playbook/operations/11-hybrid-recording.md](playbook/operations/11-hybrid-recording.md), and the Studio's **Shot list** tool writes its `plan.json` from a script.
+
 ## Run locally
 
 ```bash

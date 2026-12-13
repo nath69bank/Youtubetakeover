@@ -226,6 +226,32 @@ ${val(v, "script")}
 Cut 3 YouTube Shorts from it: A (the tip), B (the mistake), C (the result). For each give: a title, the section to cut (quote its first and last line), the hook (first line on screen + spoken), the full ~30-second Short script tightened for vertical video, the ending (loop or bridge to the full video), and burned-in caption notes.`,
   },
   {
+    id: "shot-list",
+    group: "create",
+    name: "Shot list: me, AI twin & screen",
+    summary: "Splits a script into ME / AI / SCREEN shots and writes the plan.json for tools/vertical.py.",
+    fields: [
+      { name: "title", label: "Video title" },
+      { name: "format", label: "Format", type: "select", options: ["Short (under 60 seconds)", "Long video (8–12 minutes)"] },
+      { name: "script", label: "Script", type: "textarea", rows: 12 },
+    ],
+    build: (v) => `Here's the script for "${val(v, "title")}" (${val(v, "format", "Short (under 60 seconds)")}):
+
+${val(v, "script")}
+
+Split it into shots for a hybrid video. Label each shot:
+- ME: I film it for real. Always use ME for the hook, any personal story or opinion, and the final call to action.
+- AI: my HeyGen twin says it in my cloned voice. Use AI for explanations, lists and recaps.
+- SCREEN: a recording of my Mac showing the thing being done. Use SCREEN wherever the script describes doing something on a computer, and pick a layout: "bubble" (my face in a circle; the face can be ME or AI), "stack" (screen on top, face below) or "screen" (screen only, with an AI voiceover).
+
+Output:
+1. A numbered shot table: shot, label, layout, file name (me-1.mov, ai-1.mp4, screen-1.mov, vo-1.mp3), the exact words spoken, and for SCREEN shots what to show and which part of the screen to zoom into (left, right, centre, top-left etc.).
+2. A recording checklist grouped by label: everything I film in one ME session, everything to paste into HeyGen, every screen recording to capture.
+3. A plan.json in a code block, in exactly this format:
+{"title": "...", "handle": "wirral.ai", "captions": "auto", "segments": [{"layout": "face|screen|bubble|stack", "face": "file", "screen": "file", "voice": "file", "crop": "right", "title": "optional on-screen step title"}]}
+Include only the keys each segment needs. Keep the spoken words exactly as written in the script.`,
+  },
+  {
     id: "repurpose",
     group: "grow",
     name: "Repurpose to LinkedIn & email",

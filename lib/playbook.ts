@@ -27,6 +27,7 @@ export const PLAYBOOK: { section: string; docs: { path: string; title: string }[
     docs: [
       { path: "operations/08-production-workflow.md", title: "8. Production workflow" },
       { path: "operations/10-review-system.md", title: "10. Review system" },
+      { path: "operations/11-hybrid-recording.md", title: "11. Hybrid recording (you + AI + screen)" },
     ],
   },
   {
